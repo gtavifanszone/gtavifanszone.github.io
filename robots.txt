@@ -1,5 +1,3 @@
 User-agent: *
 Allow: /
-
-# Sustituye TU-USUARIO y el nombre del repositorio por los tuyos
 Sitemap: https://gtavifanszone.github.io/sitemap.xml
