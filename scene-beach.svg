@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustración original: playa tropical al amanecer">
+<title>Ilustración original: playa tropical al amanecer</title>
+<defs><linearGradient id="sk8" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1366"/><stop offset="0.5" stop-color="#e0407f"/><stop offset="0.8" stop-color="#ff9a4d"/><stop offset="1" stop-color="#ffd27a"/></linearGradient>
+<linearGradient id="sun8" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0a0"/><stop offset=".5" stop-color="#ff9a4d"/><stop offset="1" stop-color="#ff2d95"/></linearGradient>
+<radialGradient id="hl8" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff5aa5" stop-opacity=".6"/><stop offset="1" stop-color="#ff5aa5" stop-opacity="0"/></radialGradient><radialGradient id="hl8" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb347" stop-opacity=".7"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient><linearGradient id="sea8" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a5a" stop-opacity=".7"/><stop offset="1" stop-color="#0b2a44" stop-opacity=".9"/></linearGradient></defs>
+<rect width="1200" height="750" fill="url(#sk8)"/>
+<circle cx="600" cy="420" r="300" fill="url(#hl8)"/>
+<mask id="m8"><rect width="100%" height="100%" fill="#fff"/><rect x="475" y="426" width="250" height="3.6" fill="#000"/><rect x="475" y="435.6" width="250" height="4.7" fill="#000"/><rect x="475" y="446.3" width="250" height="5.9" fill="#000"/><rect x="475" y="458.2" width="250" height="7.1" fill="#000"/><rect x="475" y="471.3" width="250" height="8.6" fill="#000"/><rect x="475" y="485.9" width="250" height="10.1" fill="#000"/><rect x="475" y="502" width="250" height="11.9" fill="#000"/><rect x="475" y="519.9" width="250" height="13.8" fill="#000"/><rect x="475" y="539.8" width="250" height="16" fill="#000"/></mask><circle cx="600" cy="420" r="120" fill="url(#sun8)" mask="url(#m8)"/>
+<rect y="420" width="1200" height="330" fill="#12476b"/>
+<rect y="420" width="1200" height="330" fill="url(#sea8)"/>
+<rect x="560" y="440" width="90" height="4" rx="2" fill="#ffe27a" opacity="0.80"/>
+<rect x="546" y="460" width="118" height="4" rx="2" fill="#ffe27a" opacity="0.71"/>
+<rect x="532" y="480" width="146" height="4" rx="2" fill="#ffe27a" opacity="0.62"/>
+<rect x="518" y="500" width="174" height="4" rx="2" fill="#ffe27a" opacity="0.53"/>
+<rect x="504" y="520" width="202" height="4" rx="2" fill="#ffe27a" opacity="0.44"/>
+<rect x="490" y="540" width="230" height="4" rx="2" fill="#ffe27a" opacity="0.35"/>
+<rect x="476" y="560" width="258" height="4" rx="2" fill="#ffe27a" opacity="0.26"/>
+<rect x="462" y="580" width="286" height="4" rx="2" fill="#ffe27a" opacity="0.17"/>
+<path d="M0,640 Q300,600 620,650 T1200,640 L1200,750 L0,750Z" fill="#f2b574"/>
+<path d="M0,700 Q300,670 620,710 T1200,700 L1200,750 L0,750Z" fill="#d98c52"/>
+<g fill="#07020f"><path d="M860,560 Q920,500 980,560Z"/><rect x="918" y="560" width="4" height="100"/></g>
+<path d="M113.2,760 Q121.5,496 157.4,280 L162.6,280 Q130.5,496 126.8,760 Z" fill="#07020f"/>
+<path d="M160,280 C110.4,250.1 66.3,293.7 49.7,300.4 C66.3,304.9 110.4,268.8 160,280 Z" fill="#07020f"/>
+<path d="M160,280 C115.2,227 75.4,259.2 60.5,259.7 C75.4,270.4 115.2,245.7 160,280 Z" fill="#07020f"/>
+<path d="M160,280 C120.1,207.2 84.6,233.9 71.3,229.7 C84.6,245.1 120.1,225.9 160,280 Z" fill="#07020f"/>
+<path d="M160,280 C143.3,177.1 128.4,195.9 122.9,184.7 C128.4,207.2 143.3,195.8 160,280 Z" fill="#07020f"/>
+<path d="M160,280 C162.9,192.6 165.5,207.5 166.5,198.8 C165.5,218.7 162.9,211.3 160,280 Z" fill="#07020f"/>
+<path d="M160,280 C178.7,194.9 195.4,212.2 201.6,204.4 C195.4,223.5 178.7,213.6 160,280 Z" fill="#07020f"/>
+<path d="M160,280 C189.5,207.9 215.7,228.6 225.5,223.8 C215.7,239.8 189.5,226.6 160,280 Z" fill="#07020f"/>
+<path d="M160,280 C216.2,207.4 266.1,245.5 284.9,242.8 C266.1,256.7 216.2,226.1 160,280 Z" fill="#07020f"/>
+<path d="M160,280 C224.4,245 281.7,301.1 303.2,308.4 C281.7,312.3 224.4,263.7 160,280 Z" fill="#07020f"/>
+<path d="M1083.6,760 Q1079.7,518 1047.6,320 L1052.4,320 Q1088.3,518 1096.4,760 Z" fill="#07020f"/>
+<path d="M1050,320 C1002.5,284.1 960.4,322.9 944.5,327.3 C960.4,333.4 1002.5,301.7 1050,320 Z" fill="#07020f"/>
+<path d="M1050,320 C999.2,263.3 954,299.4 937.1,299.3 C954,309.9 999.2,280.9 1050,320 Z" fill="#07020f"/>
+<path d="M1050,320 C1012.5,234.4 979.3,259.4 966.8,252 C979.3,270 1012.5,252 1050,320 Z" fill="#07020f"/>
+<path d="M1050,320 C1037.6,243.7 1026.5,258.2 1022.4,251.3 C1026.5,268.8 1037.6,261.3 1050,320 Z" fill="#07020f"/>
+<path d="M1050,320 C1051.3,224.4 1052.4,240.3 1052.9,229.7 C1052.4,250.8 1051.3,242 1050,320 Z" fill="#07020f"/>
+<path d="M1050,320 C1066.7,242.6 1081.5,258.3 1087,251.3 C1081.5,268.8 1066.7,260.2 1050,320 Z" fill="#07020f"/>
+<path d="M1050,320 C1079.9,254.7 1106.4,275.3 1116.4,271.5 C1106.4,285.9 1079.9,272.3 1050,320 Z" fill="#07020f"/>
+<path d="M1050,320 C1106.4,262.8 1156.6,303.5 1175.4,303.9 C1156.6,314 1106.4,280.4 1050,320 Z" fill="#07020f"/>
+<path d="M1050,320 C1100.3,287.4 1144.9,330.1 1161.7,335.7 C1144.9,340.6 1100.3,305 1050,320 Z" fill="#07020f"/>
+</svg>

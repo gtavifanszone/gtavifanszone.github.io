@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>GTA VI · Noticias, personajes, mapa y guías de Grand Theft Auto VI | Leonida Files</title>
+  <meta name="description" content="Portal de fans de Grand Theft Auto VI: noticias verificadas, personajes, mapa de Leonida y Vice City, vehículos, tráilers y guías. GTA VI ya disponible en PS5 y Xbox Series X|S.">
+  <meta name="theme-color" content="#0a0612">
+  <meta name="color-scheme" content="dark light">
+  <link rel="canonical" href="https://gtavifanszone.github.io/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Leonida Files">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="GTA VI · Portal de fans: noticias, personajes, mapa y guías">
+  <meta property="og:description" content="Todo sobre Grand Theft Auto VI con información contrastada: lanzamiento, plataformas, Vice City, Leonida, personajes y más.">
+  <meta property="og:url" content="https://gtavifanszone.github.io/">
+  <meta property="og:image" content="https://gtavifanszone.github.io/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GTA VI · Portal de fans">
+  <meta name="twitter:description" content="Noticias, personajes, mapa de Leonida, vehículos, tráilers y guías de Grand Theft Auto VI.">
+  <meta name="twitter:image" content="https://gtavifanszone.github.io/og-image.jpg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Leonida Files",
+        "url": "https://gtavifanszone.github.io/",
+        "inLanguage": "es",
+        "description": "Portal de fans no oficial dedicado a Grand Theft Auto VI."
+      },
+      {
+        "@type": "VideoGame",
+        "name": "Grand Theft Auto VI",
+        "publisher": { "@type": "Organization", "name": "Rockstar Games" },
+        "gamePlatform": ["PlayStation 5", "Xbox Series X|S"],
+        "datePublished": "2026-11-19",
+        "genre": "Acción y aventura de mundo abierto"
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Aplica el tema guardado antes de pintar para evitar parpadeos -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- ===================== CABECERA ===================== -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Leonida Files, ir al inicio">
+        <span class="brand-mark" aria-hidden="true">VI</span>
+        <span class="brand-text">Leonida<b>Files</b></span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
+        <a href="#inicio" data-nav="inicio">Inicio</a>
+        <a href="#noticias" data-nav="noticias">Noticias</a>
+        <a href="#personajes" data-nav="personajes">Personajes</a>
+        <a href="#mapa" data-nav="mapa">Mapa</a>
+        <a href="#vehiculos" data-nav="vehiculos">Vehículos</a>
+        <a href="#trailers" data-nav="trailers">Tráilers</a>
+        <a href="#guias" data-nav="guias">Guías</a>
+        <a href="#sobre" data-nav="sobre">La web</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Cambiar entre modo oscuro y claro" aria-pressed="true" title="Cambiar tema">
+          <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" fill="currentColor"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></g></svg>
+        </button>
+        <button class="icon-btn burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainNav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ===================== INICIO / HERO ===================== -->
+    <section class="hero" id="inicio" aria-labelledby="heroTitle">
+      <div class="hero-bg" aria-hidden="true">
+        <img class="hero-layer hero-sky" src="hero-sky.svg" alt="" fetchpriority="high" decoding="async">
+        <div class="hero-glow"></div>
+        <img class="hero-layer hero-city" src="hero-city.svg" alt="" decoding="async">
+        <div class="hero-grain"></div>
+        <div class="hero-vignette"></div>
+      </div>
+
+      <div class="container hero-content">
+        <p class="eyebrow reveal"><span class="live-dot" aria-hidden="true"></span> Portal de fans · Ya disponible</p>
+        <h1 class="hero-title reveal" id="heroTitle">
+          <span class="hero-small">Grand Theft Auto</span>
+          <span class="hero-big" aria-label="seis">GTA <em>VI</em></span>
+        </h1>
+        <p class="hero-sub reveal">Vice City, Leonida y todo lo que necesitas saber, con información contrastada y fuentes a la vista.</p>
+
+        <div class="hero-cta reveal">
+          <a class="btn btn-primary" href="#noticias">Explorar noticias <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#mapa">Descubrir el juego</a>
+        </div>
+
+        <ul class="hero-facts reveal" aria-label="Datos clave">
+          <li><span class="k">Lanzamiento</span><span class="v">19 nov 2026</span></li>
+          <li><span class="k">Plataformas</span><span class="v">PS5 · Xbox Series X|S</span></li>
+          <li><span class="k">PC</span><span class="v">Sin anunciar</span></li>
+          <li><span class="k">Desarrolla</span><span class="v">Rockstar Games</span></li>
+        </ul>
+      </div>
+
+      <a class="scroll-hint" href="#novedades" aria-label="Bajar a las últimas novedades"><span></span></a>
+    </section>
+
+    <!-- Últimas novedades -->
+    <section class="section section-tight" id="novedades" aria-labelledby="novTitle">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker">Última hora</p>
+          <h2 id="novTitle">Últimas novedades</h2>
+          <p class="section-lead">Lo más reciente, verificado en fuentes oficiales y prensa especializada. Última revisión: <time id="lastReview" datetime="2026-12-08">8 de diciembre de 2026</time>.</p>
+        </header>
+        <div class="latest-grid" id="latestGrid"></div>
+        <p class="more-link reveal"><a href="#noticias">Ver todas las noticias →</a></p>
+      </div>
+    </section>
+
+    <!-- ===================== NOTICIAS ===================== -->
+    <section class="section" id="noticias" aria-labelledby="newsTitle">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker">Hemeroteca</p>
+          <h2 id="newsTitle">Noticias</h2>
+          <p class="section-lead">Cronología verificada desde el primer tráiler hasta el estreno. Cada noticia enlaza a su fuente.</p>
+        </header>
+
+        <div class="news-tools reveal">
+          <label class="search" for="newsSearch">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span class="sr-only">Buscar noticias</span>
+            <input id="newsSearch" type="search" placeholder="Buscar: tráiler, PC, ventas…" autocomplete="off">
+          </label>
+          <div class="filters" id="newsFilters" role="group" aria-label="Filtrar por categoría"></div>
+        </div>
+        <p class="results-count" id="newsCount" role="status" aria-live="polite"></p>
+
+        <div class="news-grid" id="newsGrid"></div>
+        <div class="empty" id="newsEmpty" hidden>
+          <p>No hay noticias que coincidan con tu búsqueda.</p>
+          <button class="btn btn-ghost" id="newsReset" type="button">Quitar filtros</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PERSONAJES ===================== -->
+    <section class="section section-alt" id="personajes" aria-labelledby="charTitle">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker">Reparto</p>
+          <h2 id="charTitle">Personajes</h2>
+          <p class="section-lead">El reparto confirmado oficialmente por Rockstar. Las fichas resumen sus descripciones; los avatares son monogramas originales de la web, no retratos.</p>
+        </header>
+
+        <div class="chip-row reveal" id="charFilters" role="group" aria-label="Filtrar personajes">
+          <button class="chip is-active" type="button" data-filter="all">Todos</button>
+          <button class="chip" type="button" data-filter="Protagonista">Protagonistas</button>
+          <button class="chip" type="button" data-filter="Secundario">Secundarios</button>
+        </div>
+        <div class="char-grid" id="charGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===================== MAPA ===================== -->
+    <section class="section" id="mapa" aria-labelledby="mapTitle">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker">Leonida</p>
+          <h2 id="mapTitle">Mapa y localizaciones</h2>
+          <p class="section-lead">Seis zonas componen el estado ficticio de Leonida, con Vice City como gran núcleo urbano. Pulsa una zona para conocerla.</p>
+        </header>
+
+        <div class="map-layout">
+          <figure class="map-card reveal">
+            <svg id="leonidaMap" viewBox="0 0 700 620" role="group" aria-label="Esquema ilustrativo de las seis regiones de Leonida">
+              <defs>
+                <linearGradient id="land" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="var(--land-a)"/><stop offset="1" stop-color="var(--land-b)"/>
+                </linearGradient>
+                <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="var(--grid)" stroke-width="1"/></pattern>
+              </defs>
+              <rect width="700" height="620" fill="url(#grid)"/>
+              <path class="land" d="M150,150 C170,90 300,60 430,70 C560,70 620,110 610,200 C600,290 560,330 585,410 C600,470 560,520 520,500 C480,480 440,430 420,400 C380,380 320,420 280,430 C220,440 170,380 160,320 C150,260 130,200 150,150Z"/>
+              <g class="keys-chain">
+                <ellipse cx="500" cy="530" rx="26" ry="9"/><ellipse cx="455" cy="548" rx="22" ry="8"/>
+                <ellipse cx="410" cy="560" rx="20" ry="7"/><ellipse cx="368" cy="568" rx="16" ry="6"/><ellipse cx="335" cy="572" rx="12" ry="5"/>
+              </g>
+              <ellipse class="lake" cx="470" cy="268" rx="42" ry="24"/>
+              <text class="lake-label" x="470" y="272" text-anchor="middle">Lago Leonida</text>
+              <g id="mapMarkers"></g>
+            </svg>
+            <figcaption>Esquema ilustrativo y aproximado, no es el mapa oficial: Rockstar no ha publicado un mapa completo.</figcaption>
+          </figure>
+
+          <article class="region-panel reveal" id="regionPanel" aria-live="polite"></article>
+        </div>
+
+        <div class="region-chips reveal" id="regionChips" role="group" aria-label="Elegir región"></div>
+      </div>
+    </section>
+
+    <!-- ===================== VEHÍCULOS ===================== -->
+    <section class="section section-alt" id="vehiculos" aria-labelledby="vehTitle">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker">Por tierra, mar y pantano</p>
+          <h2 id="vehTitle">Vehículos</h2>
+          <p class="section-lead">Rockstar no ha publicado un catálogo oficial de vehículos, y las listas de fans suelen mezclar filtraciones. Aquí solo hay lo visto en material oficial o recogido por la prensa, sin inventar modelos.</p>
+        </header>
+        <div class="veh-grid" id="vehGrid"></div>
+
+        <h3 class="sub-title reveal">Galería visual</h3>
+        <p class="section-lead small reveal">Ilustraciones originales de la web para ambientar cada tipo de entorno. No son capturas oficiales.</p>
+        <div class="gallery gallery-mini" id="vehGallery"></div>
+      </div>
+    </section>
+
+    <!-- ===================== TRÁILERS ===================== -->
+    <section class="section" id="trailers" aria-labelledby="trTitle">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker">Vídeo</p>
+          <h2 id="trTitle">Tráilers y vídeos</h2>
+          <p class="section-lead">Los vídeos oficiales se ven en la web de Rockstar y en su canal. Aquí tienes la cronología y el acceso directo, sin reproducciones de terceros.</p>
+        </header>
+        <div class="trailer-grid" id="trailerGrid"></div>
+
+        <h3 class="sub-title reveal">Vídeos y enlaces relacionados</h3>
+        <ul class="link-cards" id="videoLinks"></ul>
+
+        <h3 class="sub-title reveal">Galería multimedia</h3>
+        <p class="section-lead small reveal">Arte original de la web inspirado en las zonas de Leonida. Pulsa para ampliar; usa las flechas del teclado para navegar.</p>
+        <div class="gallery" id="gallery"></div>
+      </div>
+    </section>
+
+    <!-- ===================== GUÍAS ===================== -->
+    <section class="section section-alt" id="guias" aria-labelledby="guideTitle">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker">Para ponerte al día</p>
+          <h2 id="guideTitle">Guías y curiosidades</h2>
+          <p class="section-lead">Curiosidades, contexto de la saga y guías rápidas para empezar con buen pie.</p>
+        </header>
+        <div class="tabs reveal" id="guideTabs" role="tablist" aria-label="Categorías de guías"></div>
+        <div class="guide-panel" id="guidePanel" role="tabpanel" tabindex="0"></div>
+      </div>
+    </section>
+
+    <!-- ===================== SOBRE LA WEB ===================== -->
+    <section class="section" id="sobre" aria-labelledby="aboutTitle">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker">El proyecto</p>
+          <h2 id="aboutTitle">Sobre la web</h2>
+        </header>
+
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p><strong>Leonida Files</strong> es un portal de fans, independiente y sin ánimo de lucro, dedicado a Grand Theft Auto VI. Nace con una idea sencilla: reunir la información importante del juego en un único sitio claro, bonito y fácil de consultar.</p>
+            <p>Todo lo que se publica se contrasta con fuentes oficiales (Rockstar Games, Take-Two Interactive) y prensa especializada, y cada noticia enlaza a su origen. No se publican rumores como si fueran hechos, y las filtraciones no se tratan como información oficial.</p>
+            <p class="notice"><strong>Proyecto no oficial.</strong> Esta web no está afiliada, patrocinada ni respaldada por Rockstar Games ni por Take-Two Interactive. Grand Theft Auto, Rockstar Games y sus logotipos son marcas de sus respectivos propietarios. Las ilustraciones de este sitio son originales y no proceden del juego.</p>
+            <div class="legal-links">
+              <button class="link-btn" type="button" data-dialog="dlgLegal">Aviso legal</button>
+              <button class="link-btn" type="button" data-dialog="dlgPrivacy">Privacidad y cookies</button>
+            </div>
+          </div>
+
+          <form class="contact-card reveal" id="contactForm" novalidate>
+            <h3>Contacto</h3>
+            <p class="small">¿Has detectado un error o quieres proponer una noticia? Escríbenos.</p>
+            <label for="cName">Nombre</label>
+            <input id="cName" name="name" type="text" autocomplete="name" required>
+            <label for="cEmail">Tu email</label>
+            <input id="cEmail" name="email" type="email" autocomplete="email" required>
+            <label for="cMsg">Mensaje</label>
+            <textarea id="cMsg" name="message" rows="4" required></textarea>
+            <button class="btn btn-primary" type="submit">Enviar mensaje</button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <div class="sources reveal">
+          <h3 class="sub-title">Fuentes principales</h3>
+          <ul id="sourceList"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== PIE ===================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">VI</span><span class="brand-text">Leonida<b>Files</b></span></a>
+        <p class="small">Portal de fans no oficial. Grand Theft Auto es una marca de Take-Two Interactive.</p>
+      </div>
+      <nav aria-label="Pie de página" class="footer-nav">
+        <a href="#noticias">Noticias</a>
+        <a href="#personajes">Personajes</a>
+        <a href="#mapa">Mapa</a>
+        <a href="#guias">Guías</a>
+        <button class="link-btn" type="button" data-dialog="dlgLegal">Aviso legal</button>
+        <button class="link-btn" type="button" data-dialog="dlgPrivacy">Privacidad</button>
+      </nav>
+      <a class="to-top" href="#top" aria-label="Volver arriba">↑</a>
+    </div>
+  </footer>
+
+  <!-- ===================== DIÁLOGOS ===================== -->
+  <dialog class="dialog" id="dlgChar" aria-labelledby="dlgCharTitle">
+    <button class="dialog-close" type="button" data-close aria-label="Cerrar">✕</button>
+    <div id="dlgCharBody"></div>
+  </dialog>
+
+  <dialog class="dialog dialog-wide lightbox" id="dlgLight" aria-label="Galería ampliada">
+    <button class="dialog-close" type="button" data-close aria-label="Cerrar">✕</button>
+    <button class="lb-nav lb-prev" type="button" id="lbPrev" aria-label="Imagen anterior">‹</button>
+    <figure>
+      <img id="lbImg" src="" alt="">
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+    <button class="lb-nav lb-next" type="button" id="lbNext" aria-label="Imagen siguiente">›</button>
+  </dialog>
+
+  <dialog class="dialog" id="dlgLegal" aria-labelledby="dlgLegalTitle">
+    <button class="dialog-close" type="button" data-close aria-label="Cerrar">✕</button>
+    <h2 id="dlgLegalTitle">Aviso legal</h2>
+    <div class="legal-body">
+      <p><strong>Titular:</strong> <span id="legalOwner">el editor de este sitio</span>. Contacto: <span id="legalContact">mediante el formulario de la web</span>.</p>
+      <p><strong>Objeto.</strong> Sitio web informativo y sin ánimo de lucro, creado por y para aficionados a la saga Grand Theft Auto.</p>
+      <p><strong>Propiedad intelectual.</strong> Grand Theft Auto, GTA VI, Rockstar Games y los logotipos relacionados son marcas registradas de Take-Two Interactive Software, Inc. y sus filiales. Este sitio no está afiliado ni respaldado por ellas. Las ilustraciones y el código de esta web son originales; no se utilizan imágenes, vídeos ni música del juego.</p>
+      <p><strong>Contenido.</strong> Las noticias se redactan de forma propia a partir de fuentes públicas citadas. Pese a revisarlas, pueden quedar desactualizadas; ante la duda, consulta Rockstar Newswire. Si crees que algún contenido infringe tus derechos, escríbenos y lo revisaremos con rapidez.</p>
+      <p><strong>Enlaces externos.</strong> Los enlaces a terceros se ofrecen como referencia; no nos hacemos responsables de sus contenidos.</p>
+    </div>
+  </dialog>
+
+  <dialog class="dialog" id="dlgPrivacy" aria-labelledby="dlgPrivTitle">
+    <button class="dialog-close" type="button" data-close aria-label="Cerrar">✕</button>
+    <h2 id="dlgPrivTitle">Privacidad y cookies</h2>
+    <div class="legal-body">
+      <p><strong>Datos personales.</strong> Esta web no tiene cuentas de usuario ni recopila datos por sí misma. El formulario de contacto abre tu programa de correo para que envíes el mensaje; no se almacena en ningún servidor del sitio.</p>
+      <p><strong>Almacenamiento local.</strong> Se guarda en tu navegador únicamente tu preferencia de tema (oscuro o claro), sin enviarla a nadie.</p>
+      <p><strong>Analítica.</strong> <span id="privAnalytics">Actualmente no se usa ninguna herramienta de analítica.</span></p>
+      <p><strong>Fuentes tipográficas.</strong> Las tipografías se cargan desde Google Fonts, lo que implica que tu navegador contacta con sus servidores.</p>
+      <p><strong>Alojamiento.</strong> El sitio se publica en GitHub Pages, que puede registrar datos técnicos de acceso (como la dirección IP) según su propia política de privacidad.</p>
+    </div>
+  </dialog>
+
+  <!-- Aviso de cookies: solo se muestra si se configura Google Analytics -->
+  <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Aviso de cookies" hidden>
+    <p>Usamos Google Analytics para entender cómo se usa la web. ¿Lo permites? Puedes cambiar de opinión borrando los datos del sitio.</p>
+    <div class="cookie-actions">
+      <button class="btn btn-ghost btn-sm" type="button" id="cookieReject">Rechazar</button>
+      <button class="btn btn-primary btn-sm" type="button" id="cookieAccept">Aceptar</button>
+    </div>
+  </div>
+
+  <noscript>
+    <p class="noscript">Esta web necesita JavaScript para mostrar noticias, mapa y guías. Puedes consultar las fuentes oficiales en <a href="https://www.rockstargames.com/VI">rockstargames.com/VI</a>.</p>
+  </noscript>
+
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script src="analytics.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
