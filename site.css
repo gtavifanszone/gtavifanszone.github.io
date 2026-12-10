@@ -52,3 +52,18 @@ footer.ft{max-width:1240px;margin:auto;padding:30px 4vw 120px;color:var(--mu);fo
 @media(max-width:900px){.bg{display:block}.hd nav{position:fixed;left:0;right:0;top:57px;bottom:0;background:#1a0b33;padding:10px 4vw;overflow:auto;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .25s,transform .25s,visibility .25s}.hd.open nav{opacity:1;visibility:visible;transform:none}.mn{flex-direction:column}.mn>li>a{display:inline-block;font-size:18px}.ch{display:inline-block;background:none;border:0;color:var(--cy);font-size:18px;cursor:pointer;padding:6px 12px}.sm{position:static;opacity:1;visibility:visible;transform:none;display:none;box-shadow:none;background:#ffffff0a}.mn>li.o>.sm{display:block}.mn>li:hover>.sm{display:none}.mn>li.o:hover>.sm{display:block}.two{grid-template-columns:1fr}#pl .nm{max-width:90px}#pl input{display:none}}
 @media(prefers-reduced-motion:reduce){#app{animation:none}.cd,.h3d{transition:none}html{scroll-behavior:auto}#pl.on .eq i{animation:none;height:10px}}
 @media(max-width:600px){.pin .hb{left:-8px;top:-8px;width:16px;height:16px;border-width:2px;box-shadow:0 0 0 3px #ff5fa855}.pin .st{height:34px}}
+
+/* Portada larga: secciones con enlaces rápidos */
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 4px}
+.jump a{border:2px solid var(--cy);color:var(--tx);padding:5px 14px;border-radius:20px;font-size:14px;text-decoration:none}
+.jump a:hover,.jump a:focus-visible{background:var(--cy);color:#1a0b33}
+.sec{margin-top:56px;scroll-margin-top:76px}
+.sec>h2{margin-top:0}
+.sec .more{margin:14px 0 0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.sub{margin:28px 0 4px;font-size:24px}
+.rl{display:flex;flex-wrap:wrap;gap:6px 0}
+/* Cabecera: título más pequeño y con más fondo para no pisar el logo del arte */
+.h3d .tt{padding-top:140px;background:linear-gradient(transparent,#14062bd9 40%,#14062bf7)}
+.h3d .tt h1{font-size:clamp(26px,4vw,48px)}
