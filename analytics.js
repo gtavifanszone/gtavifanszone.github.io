@@ -26,6 +26,6 @@ document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return
  if(a.hasAttribute('download'))track('descarga',{archivo:a.getAttribute('href')});
  else if(/^https?:/.test(a.href)&&a.host!==location.host)track('clic_externo',{url:a.href});
  else if(a.closest('nav'))track('menu_clic',{destino:a.getAttribute('href')})},true);
-const init=()=>{const c=get(KEY);if(ok()&&c==='granted')load();else if(ok()&&c===null||!ok()&&c===null)banner()};
+const init=()=>{const c=get(KEY);if(ok()&&c==='granted')load();else if(ok()&&c===null)banner()};
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',init):init();
 })();
