@@ -2,7 +2,7 @@
    GOOGLE ANALYTICS 4: PEGA AQUÍ TU ID DE MEDICIÓN (formato G-XXXXXXXXXX)
    Es el ÚNICO sitio donde hay que ponerlo. Vacío = no se carga nada de Google.
    ============================================================ */
-const GA_ID = "";
+const GA_ID = "G-1N73E09XLG";
 (()=>{
 if(window.__ga)return;window.__ga=1;
 const KEY='ga-consent',ok=()=>/^G-[A-Z0-9]{6,}$/.test(GA_ID);let loaded=false,last={k:'',t:0};
