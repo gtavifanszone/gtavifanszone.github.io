@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gtavifanszone.github.io/sitemap.xml
+Sitemap: https://gtavifanszone.com/sitemap.xml

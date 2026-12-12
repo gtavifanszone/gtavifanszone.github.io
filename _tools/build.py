@@ -5,7 +5,7 @@ Lee el contenido de las páginas existentes (noticias, personajes, vehículos, g
 import re, glob, json, os, html as H
 
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..') + '/'
-SITE = 'https://gtavifanszone.github.io'
+SITE = 'https://gtavifanszone.com'
 TODAY = '2026-12-10'
 V = '4'  # versión de css/js para evitar cachés antiguas
 MAIL = 'jaume.just.a@gmail.com'

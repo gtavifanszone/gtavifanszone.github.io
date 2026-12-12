@@ -1,6 +1,6 @@
 # Leonida Files · Portal de fans de GTA VI
 
-Web estática (HTML, CSS y JavaScript, sin dependencias ni compilación) publicada en GitHub Pages en https://gtavifanszone.github.io/.
+Web estática (HTML, CSS y JavaScript, sin dependencias ni compilación) publicada en GitHub Pages en https://gtavifanszone.com/.
 
 **Proyecto de fans, no oficial.** Sin afiliación con Rockstar Games ni Take-Two Interactive. Detalles en el aviso legal.
 
