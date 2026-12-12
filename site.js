@@ -121,14 +121,14 @@ const T=[['/musica-01.mp3','Ambient · Monume'],['/musica-02.mp3','Slowed Reverb
 const pl=$('#pl'),gate=$('#gate');
 const a=new Audio();a.preload='metadata';
 let pref=ls.g('mu',null),want=pref!=='0',shuf=ls.g('sh','1')==='1',vol=+ls.g('vo','.45'),q=[],cur=-1,fails=0,pos=0;
-a.volume=vol;$('#vo').value=vol;$('#sh').classList.toggle('off',!shuf);
+let uMute=ls.g('mm','0')==='1',auto=false;a.muted=uMute;a.volume=vol;$('#vo').value=vol;$('#sh').classList.toggle('off',!shuf);
 const rnd=n=>Math.floor(Math.random()*n);
 function mix(ex){const x=T.map((_,i)=>i).sort(()=>Math.random()-.5);if(ex!==undefined&&x.length>1&&x[0]===ex){const j=1+rnd(x.length-1);[x[0],x[j]]=[x[j],x[0]]}return x}
 let last=+ls.g('last','-1'),first=rnd(T.length);if(T.length>1&&first===last)first=(first+1+rnd(T.length-1))%T.length;ls.s('last',first);
 function build(start){if(shuf){q=mix(start);q=q.filter(i=>i!==start);q.unshift(start)}else{q=T.map((_,i)=>i);const k=q.indexOf(start);q=q.slice(k).concat(q.slice(0,k))}}
 build(first);
 function load(){cur=q[pos];a.src=T[cur][0];$('#pn').textContent=T[cur][1]}
-function ui(){const on=!a.paused;pl.classList.toggle('on',on);$('#pp').textContent=on?'❚❚':'▶';$('#pp').setAttribute('aria-label',on?'Pausar música':'Reproducir música');$('#mn').classList.toggle('off',!on);if('mediaSession'in navigator&&cur>=0){navigator.mediaSession.metadata=new MediaMetadata({title:T[cur][1],artist:'Leonida Files'})}}
+function ui(){const on=!a.paused;pl.classList.toggle('on',on);$('#pp').textContent=on?'❚❚':'▶';$('#pp').setAttribute('aria-label',on?'Pausar música':'Reproducir música');const mm=$('#mn');mm.textContent=a.muted?'🔇':'🔊';mm.setAttribute('aria-label',a.muted?'Activar el sonido':'Silenciar la música');mm.title=a.muted?'Activar sonido':'Silenciar';if('mediaSession'in navigator&&cur>=0){navigator.mediaSession.metadata=new MediaMetadata({title:T[cur][1],artist:'Leonida Files'})}}
 function play(user){if(!a.src)load();want=true;if(user)ls.s('mu','1');const p=a.play();if(p)p.then(()=>{fails=0;ui()}).catch(()=>{ui()});ui()}
 function pause(user){a.pause();if(user){want=false;ls.s('mu','0')}ui()}
 function next(d){pos+=d;if(pos>=q.length){q=shuf?mix(cur):T.map((_,i)=>i);pos=0}if(pos<0)pos=q.length-1;load();if(want||!a.paused)a.play().catch(()=>{});ui()}
@@ -140,17 +140,21 @@ $('#nx').onclick=()=>{want=true;ls.s('mu','1');next(1);trk('musica',{accion:'sig
 $('#pv').onclick=()=>{want=true;ls.s('mu','1');next(-1)};
 $('#sh').onclick=()=>{shuf=!shuf;ls.s('sh',shuf?'1':'0');$('#sh').classList.toggle('off',!shuf);build(cur);pos=0};
 $('#vo').oninput=e=>{vol=+e.target.value;a.volume=vol;ls.s('vo',vol)};
-$('#mn').onclick=()=>{a.paused?play(true):pause(true)};
+function unmute(){auto=false;uMute=false;ls.s('mm','0');a.muted=false;ui()}
+$('#mn').onclick=()=>{if(a.muted){unmute();ls.s('mu','1');want=true;if(a.paused)a.play().catch(()=>{})}else{uMute=true;ls.s('mm','1');a.muted=true;ui()}};
 load();ui();
 
 /* Los navegadores bloquean el sonido automático. Se intenta al entrar; si lo bloquean,
    la portada muestra una pantalla de entrada (un toque) y el resto de páginas arrancan al primer toque. */
 function openGate(){const bg=$('.gbg',gate);bg.style.backgroundImage='url(/galeria-06.webp)';gate.classList.add('on');document.body.classList.add('gated');$('#gin').focus();ss.s('gt','1')}
 function closeGate(withMusic){gate.classList.add('out');document.body.classList.remove('gated');setTimeout(()=>{gate.classList.remove('on','out')},700);decided=true;startHero();
- if(withMusic){play(true)}else{pause(true)}}
+ if(withMusic){if(auto||a.muted)unmute();ls.s('mu','1');want=true;if(a.paused)play(true)}else{pause(true)}}
 $('#gin').onclick=()=>closeGate(true);$('#gno').onclick=()=>closeGate(false);
-function arm(){const f=()=>{removeEventListener('pointerdown',f,true);removeEventListener('keydown',f,true);removeEventListener('touchend',f,true);if(want&&a.paused&&ls.g('mu',null)!=='0')play(false)};addEventListener('pointerdown',f,true);addEventListener('keydown',f,true);addEventListener('touchend',f,true)}
-if(want&&!isBot){const p=a.play();if(p)p.then(()=>{ui();startHero()}).catch(()=>{ui();
-  if(isHome()&&!ss.g('gt')){openGate()}else{arm();toast('Toca la pantalla para activar la música');startHero()}});else startHero()}else startHero();
+function arm(){const f=()=>{removeEventListener('pointerdown',f,true);removeEventListener('keydown',f,true);removeEventListener('touchend',f,true);if(!want||ls.g('mu',null)==='0')return;if(auto)unmute();if(a.paused)play(false)};addEventListener('pointerdown',f,true);addEventListener('keydown',f,true);addEventListener('touchend',f,true)}
+/* Alternativa fluida: el navegador permite reproducir en silencio. Se arranca así y el primer toque activa el sonido sin cortar la canción. */
+function muted(){if(uMute)return Promise.reject();a.muted=true;auto=true;const t=()=>a.play().then(()=>{ui()});return t().catch(()=>new Promise((ok,no)=>setTimeout(()=>t().then(ok,no),500)))}
+if(want&&!isBot){const p=a.play();if(p)p.then(()=>{ui();startHero()}).catch(()=>{
+  const fallback=()=>{if(isHome()&&!ss.g('gt')){openGate()}else{arm();toast('Toca la pantalla para activar el sonido');startHero()}};
+  muted().then(fallback,()=>{auto=false;a.muted=uMute;ui();fallback()})});else startHero()}else startHero();
 init(false);
 })();

@@ -55,7 +55,8 @@ body.is-home .hd:not(.sc):not(.open){background:linear-gradient(#0a0712b3,#0a071
 @keyframes eq{50%{height:14px}}
 #pl .nm{max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mu);font-size:12px;margin-right:2px}
 #pl input{width:64px;accent-color:var(--pk)}
-#pl button.off{opacity:.5;text-decoration:line-through}
+#pl button.off{opacity:.5}
+#pl #mn{font-size:15px}
 #pl .nm,#pl #pv,#pl #sh,#pl input{display:none}
 @media(min-width:1500px){#pl .nm,#pl #sh,#pl input{display:inline-block}#pl #pv{display:inline-block}}
 
