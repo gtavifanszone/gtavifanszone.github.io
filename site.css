@@ -401,3 +401,5 @@ body:not(.is-home) .rail{display:none}
 
 .stl{padding-left:20px;margin:10px 0 18px}.stl li{margin:7px 0;color:var(--mu)}.stl b{color:var(--tx)}
 .src a{color:var(--mu)}.src a:hover{color:var(--cy)}
+
+.ed{margin:2rem 0 1rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.14)}.ed h2{margin-top:0}
