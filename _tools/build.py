@@ -4,12 +4,15 @@ Uso: python3 _tools/build.py   (desde la raíz del repositorio)
 Lee el contenido de las páginas existentes (noticias, personajes, vehículos, galería)."""
 import re, glob, json, os, html as H
 
-R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..') + '/'
+_B = os.path.dirname(os.path.abspath(__file__))
+R = (_B if os.path.exists(os.path.join(_B, 'index.html')) else os.path.join(_B, '..')) + os.sep
 SITE = 'https://gtavifanszone.com'
-TODAY = '2026-12-10'
-V = '4'  # versión de css/js para evitar cachés antiguas
+TODAY = '2026-12-16'
+V = '5'  # versión de css/js para evitar cachés antiguas
 MAIL = 'jaume.just.a@gmail.com'
 
+# Publicidad: consentimiento por defecto (Consent Mode v2) y AdSense. El orden importa.
+ADS_TAGS = '<script src="/consent-init.js"></script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5604731942364486" crossorigin="anonymous"></script>'
 def rd(f): return open(R + f, encoding='utf-8').read()
 def wr(f, s): open(R + f, 'w', encoding='utf-8').write(s)
 def esc(s): return H.escape(s, quote=True)
@@ -55,7 +58,7 @@ def footer():
             cols += f'<div><b><a href="{href}">{name}</a></b>' + ''.join(f'<a href="{h}">{n}</a>' for h, n in sub[:5]) + '</div>'
     cols += '<div><b><a href="/musica.html">Música</a></b><a href="/musica.html">Banda sonora y radio</a><a href="/noticias-the-album.html">The Album</a></div>'
     cols += ('<div><b>Legal</b><a href="/legal-aviso-legal.html">Aviso legal</a><a href="/legal-privacidad.html">Privacidad</a><a href="/legal-cookies.html">Cookies</a>'
-             '<a href="/legal-condiciones.html">Condiciones de uso</a><a href="/legal-derechos-de-autor.html">Derechos de autor</a><a href="/legal-quienes-somos.html">Quiénes somos</a><a href="/legal-contacto.html">Contacto</a><a href="#" data-ck>Configurar cookies</a></div>')
+             '<a href="/legal-condiciones.html">Condiciones de uso</a><a href="/legal-derechos-de-autor.html">Derechos de autor</a><a href="/legal-quienes-somos.html">Quiénes somos</a><a href="/legal-politica-editorial.html">Política editorial</a><a href="/legal-contacto.html">Contacto</a><a href="#" data-ck>Configurar cookies</a></div>')
     return (f'<footer class="ft"><div class="ftw"><div class="fc">{cols}</div>'
             f'<p>Portal de fans independiente y no oficial. Sin afiliación, patrocinio ni respaldo de Rockstar Games ni Take-Two Interactive. '
             f'Las imágenes, el vídeo y el mapa oficiales pertenecen a sus titulares. Contacto: <a href="mailto:{MAIL}">{MAIL}</a></p></div></footer>')
@@ -70,7 +73,7 @@ OVERLAYS = ('<div id="rp" aria-hidden="true"></div><button id="up" aria-label="V
  '<div id="toast" role="status"></div>')
 
 # ------------------------------------------------------------------ cabecera <head>
-def head(title, desc, path, img='/og-image.jpg', ld=None, typ='website'):
+def head(title, desc, path, img='/og-image.jpg', ld=None, typ='website', ads=True):
     url = SITE + path
     ld = ld or []
     ldj = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
@@ -81,7 +84,7 @@ def head(title, desc, path, img='/og-image.jpg', ld=None, typ='website'):
             f'<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}{img}"><meta property="og:site_name" content="Leonida Files"><meta property="og:locale" content="es_ES">'
             '<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0a0712">'
             '<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/m.png">'
-            f'<link rel="stylesheet" href="/site.css?v={V}">{ldj}</head>')
+            f'<link rel="stylesheet" href="/site.css?v={V}">{ldj}' + (ADS_TAGS if ads else '') + '</head>')
 
 def shell(main_attrs, inner):
     return ('<body><a class="skip" href="#app">Saltar al contenido</a>' + header() + f'<main id="app"{main_attrs}>{inner}</main>' + footer() + OVERLAYS +
@@ -251,8 +254,8 @@ def build_home():
     inner = railh + hero + tick + novedades + esencial + comparativa + personajes + mapa + vehiculos + musica + galeria + quiz + temas + faq
     ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": "Leonida Files", "url": SITE + "/", "inLanguage": "es",
            "description": "Portal de fans no oficial de GTA VI: noticias con fuente, personajes, mapa, comparativa con GTA V y música."}, faq_ld()]
-    page = head('GTA VI · Noticias, personajes, mapa y comparativa con GTA V | Leonida Files',
-                'Portal de fans no oficial de GTA VI: noticias con fuente, personajes, mapa de Leonida, comparativa con GTA V, banda sonora y quiz. Lo confirmado, separado de los rumores.',
+    page = head('GTA VI: noticias, personajes, mapa y GTA V | Leonida Files',
+                'Portal de fans no oficial de GTA VI: noticias con fuente, personajes, mapa de Leonida, comparativa con GTA V y música. Lo confirmado, separado de los rumores.',
                 '/', ld=ld) + shell('', inner)
     page = page.replace('<link rel="stylesheet"', '<noscript><style>.hero h1 .w>span{transform:none;animation:none}.cmp .bar i{width:var(--w)}</style></noscript><link rel="stylesheet"', 1)
     wr('index.html', page)
@@ -332,13 +335,13 @@ def build_pages():
 <p><a class="btn" href="https://www.rockstargames.com/VI/music" target="_blank" rel="noopener">Escuchar en Rockstar</a><a class="btn o" href="/noticias-the-album.html">La noticia de The Album</a></p>
 {src_links([("Rockstar Games: música de GTA VI", "https://www.rockstargames.com/VI/music"), ("DJ Mag: lista del álbum", "https://djmag.com/news/full-gta-vi-album-tracklist-revealed-featuring-justice-arca-fcukers-more"), ("Red Bull", "https://www.redbull.com/int-en/gta-6-gta-5-key-differences")])}
 {share_block("/musica.html")}'''
-    add_page('musica.html', 'Banda sonora de GTA VI: The Album, Justice y la radio', 'La música de GTA VI: The Album con 34 canciones, la partitura original de Justice y las emisoras de radio del juego.', body, 'Música', [(None, 'Música')], og='/album.webp')
+    add_page('musica.html', 'Banda sonora de GTA VI: The Album y la radio', 'La música de GTA VI: The Album con 34 canciones, la partitura original de Justice y las emisoras de radio del juego.', body, 'Música', [(None, 'Música')], og='/album.webp')
 
     # --- Quiz
     body = f'''<h1>Quiz de GTA VI</h1><p class="lead">Nueve preguntas sobre el juego. Cada respuesta incluye el dato, para que aprendas aunque falles.</p>
 <div data-mod="quiz" style="margin-top:22px"><div class="qz"></div>{QJSON}</div>
 <p class="src" style="margin-top:24px">Todas las preguntas se basan en datos publicados por Rockstar o recogidos en esta web.</p>
-{share_block("/extras-quiz.html")}'''
+{share_block("/extras-quiz.html")}<!--ed--><section class="ed"><h2>Sobre el quiz</h2><p>El quiz está pensado para repasar lo publicado por Rockstar: personajes, regiones y novedades. Las preguntas se basan solo en información oficial.</p><p>Si ves alguna respuesta dudosa, escríbenos y la revisamos.</p><p class="src">Análisis propio de Leonida Files, basado en el material oficial de Rockstar Games. No es información oficial.</p></section><!--/ed-->'''
     add_page('extras-quiz.html', 'Quiz de GTA VI: ¿cuánto sabes?', 'Pon a prueba lo que sabes de GTA VI con nueve preguntas sobre el juego, Leonida, los personajes y la banda sonora.', body, 'Extras', [('/extras.html', 'Extras'), (None, 'Quiz')], og='/galeria-13.webp')
 
 # ------------------------------------------------------------------ aplicar cabecera/pie a las páginas existentes
@@ -358,6 +361,8 @@ def apply_shell():
         s = re.sub(r'/site\.css(\?v=\w+)?', f'/site.css?v={V}', s)
         s = re.sub(r'/site\.js(\?v=\w+)?', f'/site.js?v={V}', s)
         s = s.replace('content="#1a0b33"', 'content="#0a0712"')
+        if 'adsbygoogle' not in s and 'noindex' not in s:
+            s = s.replace('</head>', ADS_TAGS + '</head>', 1)
         open(f, 'w', encoding='utf-8').write(s)
         n += 1
     return n
@@ -366,7 +371,7 @@ def write_indexes():
     ss = json.load(open(R + 'search.json', encoding='utf-8'))
     ss = [x for x in ss if not re.match(r'^/(fr|en)', x['u']) and x['u'] not in {e['u'] for e in SEARCH_EXTRA}]
     ss += SEARCH_EXTRA
-    ss[0] = dict(t='GTA VI · Noticias, personajes, mapa y comparativa con GTA V', u='/', d='Portal de fans no oficial de GTA VI: noticias con fuente, personajes, mapa de Leonida, comparativa con GTA V y música.', k='Inicio')
+    ss[0] = dict(t='GTA VI: noticias, personajes, mapa y GTA V', u='/', d='Portal de fans no oficial de GTA VI: noticias con fuente, personajes, mapa de Leonida, comparativa con GTA V y música.', k='Inicio')
     json.dump(ss, open(R + 'search.json', 'w', encoding='utf-8'), ensure_ascii=False)
     urls = ['/'] + sorted('/' + os.path.basename(f) for f in glob.glob(R + '*.html')
             if os.path.basename(f) not in ('index.html', '404.html') and '<header class="hd">' in open(f, encoding='utf-8').read())
@@ -377,7 +382,7 @@ def write_indexes():
 def build_404():
     body = ('<h1>Esta página no existe</h1><p class="lead">Puede que el enlace esté roto o que la página se haya movido. Prueba con el buscador (tecla /) o vuelve al inicio.</p>'
             '<p><a class="btn" href="/">Volver al inicio</a><a class="btn o" href="/noticias.html">Ver las noticias</a><a class="btn o" href="/mapas.html">Explorar el mapa</a></p>')
-    page = head('Página no encontrada | Leonida Files', 'Esta página no existe.', '/404.html') + shell('', body)
+    page = head('Página no encontrada | Leonida Files', 'Esta página no existe.', '/404.html', ads=False) + shell('', body)
     wr('404.html', page.replace('index,follow', 'noindex'))
 
 if __name__ == '__main__':
@@ -386,3 +391,5 @@ if __name__ == '__main__':
     build_home()
     print('páginas con cabecera nueva:', apply_shell())
     print('buscador / sitemap:', write_indexes())
+    import optimize  # medidas y carga diferida de imágenes (ver _tools/optimize.py)
+    print('imágenes optimizadas en páginas:', optimize.run())
