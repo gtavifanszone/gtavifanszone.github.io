@@ -16,6 +16,9 @@ Web estática (HTML, CSS y JavaScript, sin dependencias ni compilación) publica
 - `_tools/build.py`: genera esas páginas, aplica la cabecera y el pie a todas, y regenera `sitemap.xml` y `search.json`. Se ejecuta con `python3 _tools/build.py`.
 - `_tools/enrich.py`: amplía las fichas de personajes con datos oficiales de Rockstar.
 - `site.css`, `site.js`, `analytics.js`: estilo, lógica (navegación sin recarga, buscador, mapa, quiz, reproductor) y analítica opcional.
+- `consent-init.js`: Google Consent Mode v2. Va en el `<head>` **antes** de AdSense y deja todo en «denegado» en el Espacio Económico Europeo, el Reino Unido y Suiza hasta que haya consentimiento.
+- `ads.txt`: autoriza a Google a vender la publicidad de tu cuenta de AdSense.
+- `_tools/optimize.py`: añade medidas y carga diferida a las imágenes; `build.py` lo ejecuta al final.
 - `*.webp`, `og-image.jpg`, `*.mp3`: imágenes y música. `zones.json`: zonas del mapa. `search.json`: índice del buscador.
 
 ## Cómo editar
@@ -43,3 +46,11 @@ Está desactivada. Para activar Google Analytics, pon tu ID en `analytics.js` (`
 - `personaje-*`, `noticia-*`, `vehiculo-*` y `zona-*` son redirecciones (noindex) a `personajes-*`, `noticias-*`, `vehiculos-*` y `mapas-regiones-*`, para evitar contenido duplicado.
 
 Nota: la carpeta `_tools` (build.py, editorial.py, enrich.py) no se sube a GitHub; se conserva aparte para regenerar la web.
+
+## Publicidad y consentimiento
+
+- El código de AdSense (cuenta `ca-pub-5604731942364486`) va en el `<head>` de todas las páginas con contenido, salvo `404.html` y las páginas de redirección. Lo añade `head()` en `_tools/build.py` y, en las páginas editadas a mano, `apply_shell()`.
+- Orden obligatorio en el `<head>`: primero `consent-init.js` y después AdSense.
+- La analítica (Google Analytics 4, ID en `analytics.js`) solo se carga si la persona pulsa «Aceptar». Los anuncios de Google en la UE, el Reino Unido y Suiza se rigen por el mensaje de consentimiento de Google (AdSense → Privacidad y mensajes), que debe estar activado para este dominio.
+- Eventos de GA4 disponibles: `page_view`, `menu_clic`, `clic_externo`, `descarga` y `contacto_email`. Para usarlos en Google Ads, márcalos como eventos clave en GA4 e impórtalos como conversiones.
+- Si cambias la cabecera, el menú o el pie, sigue siendo en `_tools/build.py`. Después de editar páginas a mano, ejecuta `python3 _tools/build.py` solo si `build.py` está al día con ellas (hoy lo está).
