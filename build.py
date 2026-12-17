@@ -4,7 +4,8 @@ Uso: python3 _tools/build.py   (desde la raíz del repositorio)
 Lee el contenido de las páginas existentes (noticias, personajes, vehículos, galería)."""
 import re, glob, json, os, html as H
 
-R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..') + '/'
+_B = os.path.dirname(os.path.abspath(__file__))
+R = (_B if os.path.exists(os.path.join(_B, 'index.html')) else os.path.join(_B, '..')) + os.sep
 SITE = 'https://gtavifanszone.com'
 TODAY = '2026-12-16'
 V = '5'  # versión de css/js para evitar cachés antiguas

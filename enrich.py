@@ -2,7 +2,8 @@
 """Amplía la lista «Información confirmada» de las fichas de personajes con lo que Rockstar cuenta en
 https://www.rockstargames.com/VI/only-in-leonida (resumido con palabras propias). Es idempotente."""
 import re, os
-R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..') + '/'
+_B = os.path.dirname(os.path.abspath(__file__))
+R = (_B if os.path.exists(os.path.join(_B, 'index.html')) else os.path.join(_B, '..')) + os.sep
 SRC = '<p class="src">Fuente: <a href="https://www.rockstargames.com/VI/only-in-leonida" target="_blank" rel="noopener">Rockstar Games, «Only in Leonida»</a>. Resumen propio.</p>'
 D = {
  'jason': ['Es uno de los dos protagonistas jugables.', 'Creció entre timadores y delincuentes y sirvió en el Ejército.', 'Después trabajó para traficantes locales de los Cayos de Leonida.', 'Según Rockstar, quiere una vida fácil, pero las cosas no paran de complicarse.', 'Aparece en el Tráiler 2 junto a Lucia.'],

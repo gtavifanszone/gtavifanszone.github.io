@@ -13,7 +13,8 @@ import json
 import os
 import re
 
-R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..') + os.sep
+_B = os.path.dirname(os.path.abspath(__file__))
+R = (_B if os.path.exists(os.path.join(_B, 'index.html')) else os.path.join(_B, '..')) + os.sep
 DIMS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'img-dims.json')
 
 
